@@ -92,7 +92,7 @@ function Navbar() {
 
         {/* Download CV button */}
         <a
-          href={`${import.meta.env.BASE_URL}cv.pdf`}
+          href={`${import.meta.env.BASE_URL}CV_Deivis_Samuel_Cedeno_Fuentes.pdf`}
           download="Deivis_Samuel_Cedeno_Fuentes_CV.pdf"
           className="hidden items-center gap-2 rounded-lg border border-blue-400/25 bg-blue-500/[0.08] px-4 py-2.5 text-xs font-semibold text-blue-200 transition-all hover:border-blue-400/50 hover:bg-blue-500/15 lg:inline-flex"
         >
