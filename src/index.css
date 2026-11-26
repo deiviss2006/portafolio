@@ -1,0 +1,737 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+/* ========================================
+   01. DESIGN TOKENS
+======================================== */
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #f4f4f8;
+  background: #08090d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --background: #08090d;
+  --surface: #10121a;
+  --surface-light: #171a25;
+  --foreground: #f4f4f8;
+  --muted: #9295a5;
+
+  --blue: #4777ff;
+  --blue-light: #75a0ff;
+  --purple: #9666ff;
+  --purple-light: #bd9aff;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-hover: rgba(105, 135, 255, 0.4);
+
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+::selection {
+  background: rgba(110, 113, 255, 0.4);
+  color: white;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--blue-light);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   02. SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--blue),
+    var(--purple)
+  );
+  border: 2px solid #08090d;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blue-light);
+}
+
+/* ========================================
+   03. GLOBAL LAYOUT
+======================================== */
+
+.container-main {
+  /* Márgenes laterales fluidos: 20px en móvil → 40px en escritorio */
+  width: min(1180px, calc(100% - 2 * clamp(20px, 5vw, 40px)));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(72px, 11vw, 130px);
+  isolation: isolate;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--blue-light);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.section-label::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--blue),
+    var(--purple)
+  );
+}
+
+.section-title {
+  margin-top: 18px;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 7.5vw, 64px);
+  overflow-wrap: break-word;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  color: var(--foreground);
+}
+
+.text-gradient {
+  background: linear-gradient(
+    110deg,
+    #75a0ff 5%,
+    #8c83ff 50%,
+    #c28bff 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-flow 7s ease infinite;
+}
+
+/* ========================================
+   04. GLASS CARDS
+======================================== */
+
+.glass-card {
+  background: rgba(12, 14, 22, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.10);
+
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.glow-blue {
+  box-shadow:
+    0 0 60px rgba(55, 104, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.glow-purple {
+  box-shadow:
+    0 0 60px rgba(145, 85, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.card-hover {
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
+}
+
+.card-hover:hover {
+  transform: translateY(-7px);
+  border-color: var(--border-hover);
+
+  background: linear-gradient(
+    145deg,
+    rgba(71, 119, 255, 0.075),
+    rgba(150, 102, 255, 0.025)
+  );
+
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   05. BACKGROUND DECORATION
+======================================== */
+
+.background-grid {
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 60px 60px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 90%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 90%
+  );
+
+  pointer-events: none;
+}
+
+.background-orb {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.16;
+  animation: orb-float 12s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+.background-orb-blue {
+  background: #245bff;
+}
+
+.background-orb-purple {
+  background: #813dff;
+  animation-delay: -5s;
+}
+
+/* ========================================
+   05b. GALAXY BACKGROUND
+======================================== */
+
+.galaxy-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.galaxy-nebula {
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(55% 45% at 12% 10%, rgba(49, 83, 190, 0.26), transparent 70%),
+    radial-gradient(50% 42% at 90% 42%, rgba(120, 62, 210, 0.22), transparent 70%),
+    radial-gradient(45% 38% at 28% 96%, rgba(71, 119, 255, 0.14), transparent 70%),
+    radial-gradient(30% 25% at 70% 8%, rgba(150, 102, 255, 0.1), transparent 70%);
+  animation: nebula-drift 36s ease-in-out infinite alternate;
+}
+
+.galaxy-canvas {
+  position: absolute;
+  inset: 0;
+  animation: galaxy-fade-in 2.4s ease-out both;
+}
+
+.galaxy-canvas canvas {
+  display: block;
+}
+
+/* Campo de estrellas en CSS (capas con distinto tamaño y velocidad). */
+.galaxy-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #ffffff, transparent),
+    radial-gradient(1px 1px at 140px 90px, #bcd0ff, transparent),
+    radial-gradient(1.5px 1.5px at 90px 160px, #ffffff, transparent),
+    radial-gradient(1px 1px at 210px 40px, #d9c8ff, transparent),
+    radial-gradient(1px 1px at 260px 190px, #ffffff, transparent);
+  background-size: 300px 220px;
+  animation: stars-drift 120s linear infinite;
+}
+
+.galaxy-stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 60px 80px, #75a0ff, transparent),
+    radial-gradient(1px 1px at 180px 20px, #ffffff, transparent),
+    radial-gradient(2px 2px at 320px 140px, #bd9aff, transparent);
+  background-size: 420px 300px;
+  animation: stars-twinkle 5s ease-in-out infinite alternate;
+}
+
+/* Sin WebGL o con movimiento reducido: estrellas estáticas, un poco más presentes. */
+.galaxy-stars-static {
+  opacity: 0.8;
+  animation: none;
+}
+
+.galaxy-stars-static::after {
+  animation: none;
+}
+
+.galaxy-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    transparent 35%,
+    rgba(8, 9, 13, 0.6) 100%
+  );
+}
+
+.shooting-star {
+  position: absolute;
+  width: 140px;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(189, 154, 255, 0), #cfe0ff);
+  transform: rotate(-35deg);
+  animation: shooting-star 22s ease-out infinite;
+}
+
+.warp-rays {
+  position: fixed;
+  inset: -20%;
+  z-index: 90;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(130, 165, 255, 0.5) 0deg 0.35deg,
+    transparent 0.35deg 3.5deg
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 18%, black 75%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 18%, black 75%);
+}
+
+/* ========================================
+   06. BUTTONS
+======================================== */
+
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 24px;
+  border: 1px solid rgba(130, 160, 255, 0.35);
+  border-radius: 10px;
+
+  background: linear-gradient(
+    110deg,
+    #315ff0,
+    #7047df
+  );
+
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+
+  box-shadow: 0 5px 20px rgba(71, 100, 255, 0.12);
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.button-primary:hover {
+  transform: translateY(-3px);
+  border-color: rgba(180, 190, 255, 0.6);
+
+  box-shadow:
+    0 10px 35px rgba(71, 100, 255, 0.3),
+    0 0 25px rgba(150, 102, 255, 0.12);
+}
+
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.025);
+  color: #e5e7f0;
+  font-size: 14px;
+
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.button-secondary:hover {
+  transform: translateY(-3px);
+  border-color: rgba(125, 145, 255, 0.5);
+  background: rgba(100, 110, 255, 0.08);
+}
+
+/* ========================================
+   07. DECORATIVE ELEMENTS
+======================================== */
+
+.divider-gradient {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(71, 119, 255, 0.35),
+    rgba(150, 102, 255, 0.35),
+    transparent
+  );
+}
+
+.accent-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 14px var(--blue);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+/* ========================================
+   08. ANIMATIONS
+======================================== */
+
+@keyframes gradient-flow {
+  0%, 100% {
+    background-position: 0% center;
+  }
+
+  50% {
+    background-position: 100% center;
+  }
+}
+
+@keyframes orb-float {
+  from {
+    transform: translate3d(0, -12px, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(15px, 18px, 0) scale(1.08);
+  }
+}
+
+@keyframes nebula-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(1.5%, 1.5%, 0) scale(1.06);
+  }
+}
+
+@keyframes stars-drift {
+  to {
+    background-position: 0 -440px;
+  }
+}
+
+@keyframes stars-twinkle {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes galaxy-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shooting-star {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+
+  1% {
+    opacity: 1;
+  }
+
+  5% {
+    opacity: 0;
+    translate: -380px 266px;
+  }
+
+  100% {
+    opacity: 0;
+    translate: -380px 266px;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.65;
+    box-shadow: 0 0 10px rgba(71, 119, 255, 0.25);
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 22px rgba(150, 102, 255, 0.55);
+  }
+}
+
+/* ========================================
+   09. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .shooting-star,
+  .warp-rays {
+    display: none;
+  }
+
+  .galaxy-nebula,
+  .galaxy-stars,
+  .galaxy-stars::after {
+    animation: none !important;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+/* Interactive card animations */
+.card-hover {
+  transition:
+    transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 350ms ease,
+    background-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-7px);
+  border-color: rgba(71, 119, 255, 0.35);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.25),
+    0 0 25px rgba(71, 119, 255, 0.08);
+}
+
+/* Button animations */
+.button-primary,
+.button-secondary {
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease,
+    background-color 250ms ease;
+}
+
+.button-primary:hover,
+.button-secondary:hover {
+  transform: translateY(-3px);
+}
+
+.button-primary:hover {
+  box-shadow: 0 8px 28px rgba(71, 119, 255, 0.3);
+}
+
+/* Technology badges */
+.tech-badge {
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    background-color 250ms ease;
+}
+
+.tech-badge:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: rgba(150, 102, 255, 0.5);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-hover,
+  .button-primary,
+  .button-secondary,
+  .tech-badge {
+    transition: none;
+  }
+
+  .card-hover:hover,
+  .button-primary:hover,
+  .button-secondary:hover,
+  .tech-badge:hover {
+    transform: none;
+  }
+}
+
+
+/* ========================================
+   10. RESPONSIVE
+======================================== */
+
+/* Los orbes difuminados no deben desbordar ni costar tanto en pantallas pequeñas */
+.background-orb {
+  max-width: 80vw;
+  max-height: 80vw;
+}
+
+/* Tablet y móvil */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 88px;
+  }
+
+  .glass-card {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .background-orb {
+    filter: blur(80px);
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+
+  .button-primary,
+  .button-secondary {
+    padding: 13px 20px;
+  }
+
+  .shooting-star {
+    display: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+}
+
+/* Dispositivos táctiles: sin "hover" pegado ni saltos de layout al tocar */
+@media (hover: none) {
+  .card-hover:hover,
+  .button-primary:hover,
+  .button-secondary:hover,
+  .tech-badge:hover {
+    transform: none;
+  }
+}
+
+/* Pantallas muy bajas en horizontal (móvil girado) */
+@media (max-height: 520px) and (orientation: landscape) {
+  html {
+    scroll-padding-top: 76px;
+  }
+}
